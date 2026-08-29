@@ -16,9 +16,15 @@ export default function WishlistPage() {
       <h1 className="mt-6 font-display text-4xl text-ink sm:text-5xl">Wishlist</h1>
 
       {wishlistProducts.length === 0 ? (
-        <div className="mt-16 flex flex-col items-center gap-6 py-16 text-center">
-          <p className="text-lg text-graphite">You haven&rsquo;t saved anything yet.</p>
-          <Button href="/shop">Shop Collection</Button>
+        <div className="mt-16 flex flex-col items-center gap-3 py-16 text-center">
+          <p className="text-eyebrow text-xs font-medium text-stone">Wishlist</p>
+          <p className="font-display text-2xl text-ink sm:text-3xl">Nothing saved yet</p>
+          <p className="max-w-sm text-sm leading-relaxed text-graphite">
+            Save the pieces that catch your eye — they&rsquo;ll live here until you&rsquo;re ready.
+          </p>
+          <Button href="/new-arrivals" className="mt-2">
+            Shop New Arrivals
+          </Button>
         </div>
       ) : (
         <div className="mt-12">

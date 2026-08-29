@@ -24,9 +24,22 @@ export default function ProductCard({
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-bone">
         <Link
           href={`/product/${product.slug}`}
-          className="block h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
+          className="relative block h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
         >
-          <PlaceholderImage tone={product.tone} label={product.name} eyebrow={product.category} />
+          {/* Primary image, fades out on hover to reveal the secondary angle. */}
+          <PlaceholderImage
+            tone={product.tone}
+            label={product.name}
+            eyebrow={product.category}
+            className="transition-opacity duration-500 ease-editorial group-hover:opacity-0"
+          />
+          <PlaceholderImage
+            tone={(product.tone % 8) + 1}
+            monogram={false}
+            eyebrow={product.category}
+            label={`${product.name} — alternate view`}
+            className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-editorial group-hover:opacity-100"
+          />
         </Link>
 
         <div className="absolute right-3 top-3">

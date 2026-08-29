@@ -6,13 +6,23 @@ import { cn } from '@/lib/utils';
 
 const VIEWS = ['Front', 'Back', 'Detail', 'Worn'];
 
+// Gives each gallery angle a distinct (but tone-family-consistent) placeholder
+// so switching views reads as a real gallery rather than a relabelled image.
+function viewTone(base: number, index: number) {
+  return ((base - 1 + index) % 8) + 1;
+}
+
 export default function ProductGallery({ tone, name }: { tone: number; name: string }) {
   const [active, setActive] = useState(0);
 
   return (
     <div>
       <div className="aspect-[3/4] w-full overflow-hidden bg-bone">
-        <PlaceholderImage tone={tone} label={`${name} — ${VIEWS[active]}`} />
+        <PlaceholderImage
+          tone={viewTone(tone, active)}
+          label={`${name} — ${VIEWS[active]}`}
+          monogram={active === 0}
+        />
       </div>
       <div className="mt-3 grid grid-cols-4 gap-3">
         {VIEWS.map((view, i) => (
@@ -27,7 +37,7 @@ export default function ProductGallery({ tone, name }: { tone: number; name: str
               active === i ? 'opacity-100 ring-1 ring-ink' : 'opacity-70 hover:opacity-100'
             )}
           >
-            <PlaceholderImage tone={tone} monogram={false} />
+            <PlaceholderImage tone={viewTone(tone, i)} monogram={false} />
           </button>
         ))}
       </div>

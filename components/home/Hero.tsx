@@ -51,7 +51,7 @@ export default function Hero() {
             Shop Collection
           </Button>
           <Button href="/about" variant="invertOutline" size="lg">
-            Explore Elvic
+            Discover Elvic
           </Button>
         </motion.div>
       </div>

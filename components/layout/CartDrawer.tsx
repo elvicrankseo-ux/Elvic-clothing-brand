@@ -55,10 +55,14 @@ export default function CartDrawer() {
             </div>
 
             {lines.length === 0 ? (
-              <div className="flex flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
-                <p className="font-display text-xl text-ink">Your bag is empty</p>
-                <Button href="/shop" variant="secondary" onClick={closeCart}>
-                  Shop Collection
+              <div className="flex flex-1 flex-col items-center justify-center gap-3 px-5 text-center">
+                <p className="text-eyebrow text-xs font-medium text-stone">Your Bag</p>
+                <p className="font-display text-2xl text-ink">Your bag is empty</p>
+                <p className="max-w-[240px] text-sm leading-relaxed text-graphite">
+                  Discover something worth wearing.
+                </p>
+                <Button href="/new-arrivals" variant="secondary" onClick={closeCart} className="mt-2">
+                  Shop New Arrivals
                 </Button>
               </div>
             ) : (
