@@ -21,9 +21,14 @@ export default function CartPage() {
       <h1 className="mt-6 font-display text-4xl text-ink">Shopping Bag</h1>
 
       {lines.length === 0 ? (
-        <div className="mt-16 flex flex-col items-center gap-6 py-16 text-center">
-          <p className="text-lg text-graphite">Your bag is currently empty.</p>
-          <Button href="/shop">Shop Collection</Button>
+        <div className="mt-16 flex flex-col items-center gap-3 py-16 text-center">
+          <p className="font-display text-2xl text-ink">Your bag is empty</p>
+          <p className="max-w-sm text-sm leading-relaxed text-graphite">
+            Discover something worth wearing.
+          </p>
+          <Button href="/new-arrivals" className="mt-2">
+            Shop New Arrivals
+          </Button>
         </div>
       ) : (
         <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_360px]">

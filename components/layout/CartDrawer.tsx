@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCart } from '@/lib/context/CartContext';
@@ -10,6 +10,11 @@ import Button from '@/components/ui/Button';
 
 export default function CartDrawer() {
   const { isOpen, closeCart, lines, updateQuantity, removeItem, subtotal, itemCount } = useCart();
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (isOpen) closeRef.current?.focus();
+  }, [isOpen]);
 
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
@@ -43,6 +48,7 @@ export default function CartDrawer() {
                 Shopping Bag {itemCount > 0 && `(${itemCount})`}
               </h2>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={closeCart}
                 aria-label="Close bag"

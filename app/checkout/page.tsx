@@ -7,6 +7,8 @@ import { formatPrice } from '@/lib/utils';
 import Button from '@/components/ui/Button';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 
+const CHECKOUT_CRUMBS = [{ label: 'Home', href: '/' }, { label: 'Bag', href: '/cart' }, { label: 'Checkout' }];
+
 const FREE_SHIPPING_THRESHOLD = 150;
 const FLAT_SHIPPING = 8;
 
@@ -24,11 +26,18 @@ export default function CheckoutPage() {
 
   if (lines.length === 0 && !submitted) {
     return (
-      <div className="container-elvic py-24 text-center">
-        <p className="text-lg text-graphite">Your bag is empty — there&rsquo;s nothing to check out yet.</p>
-        <Button href="/shop" className="mt-6">
-          Shop Collection
-        </Button>
+      <div className="container-elvic py-10 md:py-14">
+        <Breadcrumbs items={CHECKOUT_CRUMBS} />
+        <div className="flex flex-col items-center gap-3 py-20 text-center">
+          <p className="text-eyebrow text-xs font-medium text-stone">Checkout</p>
+          <h1 className="font-display text-3xl text-ink sm:text-4xl">Your bag is empty</h1>
+          <p className="max-w-sm text-sm leading-relaxed text-graphite">
+            There&rsquo;s nothing to check out yet — discover something worth wearing first.
+          </p>
+          <Button href="/new-arrivals" className="mt-2">
+            Shop New Arrivals
+          </Button>
+        </div>
       </div>
     );
   }
@@ -51,7 +60,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="container-elvic py-10 md:py-14">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Bag', href: '/cart' }, { label: 'Checkout' }]} />
+      <Breadcrumbs items={CHECKOUT_CRUMBS} />
       <h1 className="mt-6 font-display text-4xl text-ink">Checkout</h1>
       <p className="mt-3 max-w-lg text-sm text-graphite">
         This is a demonstration checkout flow. No payment will be processed and no order will be
@@ -102,7 +111,7 @@ export default function CheckoutPage() {
             {lines.map((line) => (
               <li key={`${line.productId}-${line.size}-${line.color}`} className="flex justify-between">
                 <span>
-                  {line.name} ({line.color}/{line.size}) &times; {line.quantity}
+                  {line.brandName} {line.name} ({line.color}/{line.size}) &times; {line.quantity}
                 </span>
                 <span className="text-ink">{formatPrice(line.price * line.quantity)}</span>
               </li>

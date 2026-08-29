@@ -41,18 +41,19 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     offers: {
       '@type': 'Offer',
       priceCurrency: 'USD',
-      price: product.price,
+      // Demo catalog has no real inventory system yet — every product is
+      // marked InStock as a placeholder. Wire this to real stock data
+      // before launch; do not ship a hardcoded availability claim.
       availability: 'https://schema.org/InStock',
+      price: product.price,
       url: `${siteConfig.url}/product/${product.slug}`,
       seller: { '@type': 'Organization', name: siteConfig.name },
     },
-    ...(product.reviewCount > 0 && {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: product.rating,
-        reviewCount: product.reviewCount,
-      },
-    }),
+    // Intentionally NOT emitting `aggregateRating`/`review` structured data:
+    // product.rating/reviews are demo placeholder content (see reviews UI,
+    // which is labeled as such), and Google's structured-data guidelines
+    // prohibit review markup that isn't from genuine, verified reviews.
+    // Re-add this once real, verified customer reviews exist.
   };
 
   return (

@@ -20,6 +20,7 @@ export default function SalePage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Sale' }]} />
       <div className="mt-6 mb-12">
         <SectionHeading
+          as="h1"
           eyebrow="Considered Reductions"
           title="Sale"
           description="A curated edit of markdowns across the brands ELVIC carries — while sizes and stock last."

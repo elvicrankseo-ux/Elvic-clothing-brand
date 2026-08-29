@@ -18,7 +18,7 @@ export default function ShopPage() {
     <div className="container-elvic py-10 md:py-14">
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shop' }]} />
       <div className="mt-6 mb-12">
-        <SectionHeading eyebrow="Full Catalog" title="Shop All" />
+        <SectionHeading as="h1" eyebrow="Full Catalog" title="Shop All" />
       </div>
       <Suspense fallback={<div className="py-24 text-center text-sm text-stone">Loading catalog…</div>}>
         <ShopClient products={products} />
