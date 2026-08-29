@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { products } from '@/lib/data/products';
 import { collections } from '@/lib/data/collections';
 import { categories } from '@/lib/data/categories';
+import { brands } from '@/lib/data/brands';
 import { siteConfig } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/shop',
     '/new-arrivals',
+    '/sale',
+    '/brands',
     '/collections',
     '/lookbook',
     '/about',
@@ -41,6 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const brandRoutes = brands.map((b) => ({
+    url: `${siteConfig.url}/brands/${b.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.8,
+  }));
+
   const productRoutes = products.map((p) => ({
     url: `${siteConfig.url}/product/${p.slug}`,
     lastModified: new Date(),
@@ -48,5 +58,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...productRoutes];
+  return [...staticRoutes, ...categoryRoutes, ...collectionRoutes, ...brandRoutes, ...productRoutes];
 }

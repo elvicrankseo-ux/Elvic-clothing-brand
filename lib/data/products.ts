@@ -16,8 +16,10 @@ const ONE_SIZE = ['One Size'];
 export const products: Product[] = [
   {
     id: 'p1',
-    slug: 'elvic-essential-tee',
-    name: 'Elvic Essential Tee',
+    slug: 'calvin-klein-essential-tee',
+    name: 'Essential Tee',
+    brand: 'calvin-klein',
+    brandName: 'Calvin Klein',
     category: 'unisex',
     collection: 'the-essentials',
     price: 48,
@@ -33,7 +35,7 @@ export const products: Product[] = [
     reviewCount: 128,
     shortDescription: 'Heavyweight cotton tee cut for a considered, boxy drape.',
     description: [
-      'The Essential Tee is the starting point of the Elvic wardrobe — a heavyweight, garment-dyed cotton base built to anchor every outfit that follows.',
+      'The Essential Tee is a starting point for a considered wardrobe — a heavyweight, garment-dyed cotton base built to anchor every outfit that follows.',
       'Cut with a dropped shoulder and a boxy body, it sits with intention rather than clinging. Designed to be worn alone or layered underneath tailoring.',
     ],
     materials: ['100% heavyweight combed cotton, 240gsm', 'Garment-dyed for tonal depth', 'Pre-shrunk construction'],
@@ -60,8 +62,10 @@ export const products: Product[] = [
   },
   {
     id: 'p2',
-    slug: 'elvic-signature-shirt',
-    name: 'Elvic Signature Shirt',
+    slug: 'ralph-lauren-slim-poplin-shirt',
+    name: 'Slim Poplin Shirt',
+    brand: 'ralph-lauren',
+    brandName: 'Ralph Lauren',
     category: 'men',
     collection: 'signature-tailoring',
     price: 128,
@@ -95,11 +99,14 @@ export const products: Product[] = [
   },
   {
     id: 'p3',
-    slug: 'elvic-oversized-hoodie',
-    name: 'Elvic Oversized Hoodie',
+    slug: 'ashluxe-oversized-hoodie',
+    name: 'Oversized Hoodie',
+    brand: 'ashluxe',
+    brandName: 'Ashluxe',
     category: 'unisex',
     collection: 'off-duty',
     price: 118,
+    compareAtPrice: 145,
     isNew: false,
     isBestSeller: true,
     colors: [
@@ -138,8 +145,10 @@ export const products: Product[] = [
   },
   {
     id: 'p4',
-    slug: 'elvic-tailored-trouser',
-    name: 'Elvic Tailored Trouser',
+    slug: 'hugo-tailored-wide-leg-trouser',
+    name: 'Tailored Wide-Leg Trouser',
+    brand: 'hugo',
+    brandName: 'Hugo',
     category: 'men',
     collection: 'signature-tailoring',
     price: 148,
@@ -174,10 +183,12 @@ export const products: Product[] = [
   },
   {
     id: 'p5',
-    slug: 'elvic-statement-jacket',
-    name: 'Elvic Statement Jacket',
+    slug: 'versace-structured-blazer',
+    name: 'Structured Blazer',
+    brand: 'versace',
+    brandName: 'Versace',
     category: 'women',
-    collection: 'elvic-noir',
+    collection: 'statement-pieces',
     price: 268,
     compareAtPrice: 320,
     isNew: true,
@@ -209,8 +220,10 @@ export const products: Product[] = [
   },
   {
     id: 'p6',
-    slug: 'elvic-core-sweatshirt',
-    name: 'Elvic Core Sweatshirt',
+    slug: 'lacoste-loopback-sweatshirt',
+    name: 'Loopback Sweatshirt',
+    brand: 'lacoste',
+    brandName: 'Lacoste',
     category: 'unisex',
     collection: 'the-essentials',
     price: 98,
@@ -236,8 +249,10 @@ export const products: Product[] = [
   },
   {
     id: 'p7',
-    slug: 'elvic-everyday-short',
-    name: 'Elvic Everyday Short',
+    slug: 'nike-everyday-short',
+    name: 'Everyday Short',
+    brand: 'nike',
+    brandName: 'Nike',
     category: 'men',
     collection: 'off-duty',
     price: 68,
@@ -261,8 +276,10 @@ export const products: Product[] = [
   },
   {
     id: 'p8',
-    slug: 'elvic-signature-cap',
-    name: 'Elvic Signature Cap',
+    slug: 'adidas-six-panel-cap',
+    name: 'Six-Panel Cap',
+    brand: 'adidas',
+    brandName: 'Adidas',
     category: 'accessories',
     collection: 'the-essentials',
     price: 42,
@@ -277,7 +294,7 @@ export const products: Product[] = [
     reviewCount: 74,
     shortDescription: 'Structured six-panel cap with tonal embroidery.',
     description: [
-      'A structured six-panel silhouette finished with a tonal, embroidered Elvic monogram and an adjustable strap for a considered, no-fuss fit.',
+      'A structured six-panel silhouette finished with a tonal, embroidered logo and an adjustable strap for a considered, no-fuss fit.',
     ],
     materials: ['100% cotton twill', 'Tonal embroidery', 'Adjustable brass buckle strap'],
     care: ['Spot clean only'],
@@ -295,8 +312,10 @@ export const products: Product[] = [
   },
   {
     id: 'p9',
-    slug: 'elvic-wide-leg-trouser',
-    name: 'Elvic Wide-Leg Trouser',
+    slug: 'tommy-hilfiger-pleated-wide-leg-trouser',
+    name: 'Pleated Wide-Leg Trouser',
+    brand: 'tommy-hilfiger',
+    brandName: 'Tommy Hilfiger',
     category: 'women',
     collection: 'signature-tailoring',
     price: 158,
@@ -320,8 +339,10 @@ export const products: Product[] = [
   },
   {
     id: 'p10',
-    slug: 'elvic-knit-polo',
-    name: 'Elvic Knit Polo',
+    slug: 'lacoste-knit-polo',
+    name: 'Knit Polo',
+    brand: 'lacoste',
+    brandName: 'Lacoste',
     category: 'men',
     collection: 'the-essentials',
     price: 88,
@@ -345,10 +366,12 @@ export const products: Product[] = [
   },
   {
     id: 'p11',
-    slug: 'elvic-slip-dress',
-    name: 'Elvic Slip Dress',
+    slug: 'versace-satin-slip-dress',
+    name: 'Satin Slip Dress',
+    brand: 'versace',
+    brandName: 'Versace',
     category: 'women',
-    collection: 'elvic-noir',
+    collection: 'statement-pieces',
     price: 178,
     isNew: true,
     isBestSeller: true,
@@ -378,8 +401,10 @@ export const products: Product[] = [
   },
   {
     id: 'p12',
-    slug: 'elvic-canvas-tote',
-    name: 'Elvic Canvas Tote',
+    slug: 'tommy-hilfiger-canvas-tote',
+    name: 'Canvas Tote',
+    brand: 'tommy-hilfiger',
+    brandName: 'Tommy Hilfiger',
     category: 'accessories',
     collection: 'the-essentials',
     price: 58,
@@ -403,8 +428,10 @@ export const products: Product[] = [
   },
   {
     id: 'p13',
-    slug: 'elvic-ribbed-beanie',
-    name: 'Elvic Ribbed Beanie',
+    slug: 'adidas-ribbed-beanie',
+    name: 'Ribbed Beanie',
+    brand: 'adidas',
+    brandName: 'Adidas',
     category: 'accessories',
     collection: 'off-duty',
     price: 38,
@@ -428,11 +455,14 @@ export const products: Product[] = [
   },
   {
     id: 'p14',
-    slug: 'elvic-relaxed-jean',
-    name: 'Elvic Relaxed Jean',
+    slug: 'calvin-klein-relaxed-jean',
+    name: 'Relaxed Jean',
+    brand: 'calvin-klein',
+    brandName: 'Calvin Klein',
     category: 'unisex',
     collection: 'off-duty',
     price: 138,
+    compareAtPrice: 165,
     isNew: false,
     isBestSeller: true,
     colors: [
@@ -472,6 +502,10 @@ export function getProductsByCategory(category: string): Product[] {
 
 export function getProductsByCollection(collection: string): Product[] {
   return products.filter((p) => p.collection === collection);
+}
+
+export function getProductsByBrand(brand: string): Product[] {
+  return products.filter((p) => p.brand === brand);
 }
 
 export function getNewArrivals(): Product[] {

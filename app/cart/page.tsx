@@ -33,12 +33,13 @@ export default function CartPage() {
               return (
                 <li key={key} className="flex gap-5 py-6">
                   <Link href={`/product/${line.slug}`} className="h-32 w-24 shrink-0 overflow-hidden bg-bone sm:h-40 sm:w-32">
-                    <PlaceholderImage tone={line.tone} label={line.name} />
+                    <PlaceholderImage tone={line.tone} label={`${line.brandName} ${line.name}`} />
                   </Link>
                   <div className="flex flex-1 flex-col">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <Link href={`/product/${line.slug}`} className="link-underline">
+                          <p className="text-eyebrow text-[11px] font-medium text-stone">{line.brandName}</p>
                           <p className="font-display text-lg text-ink">{line.name}</p>
                         </Link>
                         <p className="mt-1 text-sm text-stone">

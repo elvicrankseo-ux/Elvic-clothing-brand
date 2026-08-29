@@ -12,7 +12,7 @@ export const metadata: Metadata = buildMetadata({
 const EDITORIALS = [
   { title: 'Chapter One — The Essentials', caption: 'Foundational pieces, styled for everyday wear.', tone: 1, span: 'lg:col-span-7' },
   { title: 'Chapter Two — Signature Tailoring', caption: 'Structure with intent.', tone: 4, span: 'lg:col-span-5' },
-  { title: 'Chapter Three — Elvic Noir', caption: 'Black, refined.', tone: 7, span: 'lg:col-span-5' },
+  { title: 'Chapter Three — Statement Pieces', caption: 'Black, refined.', tone: 7, span: 'lg:col-span-5' },
   { title: 'Chapter Four — Off Duty', caption: 'Ease, engineered.', tone: 3, span: 'lg:col-span-7' },
   { title: 'Chapter Five — Details', caption: 'The finishing layer.', tone: 8, span: 'lg:col-span-12' },
 ];

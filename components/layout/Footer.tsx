@@ -4,15 +4,23 @@ import CountrySelector from '@/components/layout/CountrySelector';
 import { siteConfig } from '@/lib/seo';
 
 const SHOP_LINKS = [
+  { label: 'Shop All', href: '/shop' },
   { label: 'New Arrivals', href: '/new-arrivals' },
   { label: 'Men', href: '/category/men' },
   { label: 'Women', href: '/category/women' },
   { label: 'Unisex', href: '/category/unisex' },
   { label: 'Accessories', href: '/category/accessories' },
+  { label: 'Sale', href: '/sale' },
+];
+
+const BRAND_LINKS = [
+  { label: 'All Brands', href: '/brands' },
+  { label: 'Featured Brands', href: '/brands#featured' },
 ];
 
 const INFO_LINKS = [
   { label: 'About', href: '/about' },
+  { label: 'Lookbook', href: '/lookbook' },
   { label: 'Contact', href: '/contact' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Shipping', href: '/shipping' },
@@ -40,14 +48,14 @@ export default function Footer() {
         <Newsletter variant="dark" />
       </div>
 
-      <div className="container-elvic grid grid-cols-2 gap-x-6 gap-y-12 border-t border-ivory/10 py-14 md:grid-cols-4 lg:grid-cols-6">
+      <div className="container-elvic grid grid-cols-2 gap-x-6 gap-y-12 border-t border-ivory/10 py-14 md:grid-cols-4 lg:grid-cols-7">
         <div className="col-span-2 lg:col-span-2">
           <Link href="/" className="font-display text-2xl tracking-[0.15em] text-ivory">
             ELVIC
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-bone/70">
-            A modern premium fashion house designing considered pieces for people who want to
-            look confident, refined and distinctive.
+            A curated multi-brand fashion destination — considered pieces from the brands worth
+            wearing, brought together in one place.
           </p>
           <ul className="mt-6 flex flex-wrap gap-4">
             {SOCIAL_LINKS.map((s) => (
@@ -69,6 +77,19 @@ export default function Footer() {
           <h3 className="text-eyebrow mb-4 text-xs font-medium text-bone/50">Shop</h3>
           <ul className="space-y-3">
             {SHOP_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-sm text-bone/80 hover:text-ivory">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Brands">
+          <h3 className="text-eyebrow mb-4 text-xs font-medium text-bone/50">Brands</h3>
+          <ul className="space-y-3">
+            {BRAND_LINKS.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="text-sm text-bone/80 hover:text-ivory">
                   {l.label}

@@ -15,7 +15,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!product) return buildMetadata({ title: 'Product Not Found', description: 'This product could not be found.', path: `/product/${params.slug}`, noIndex: true });
 
   return buildMetadata({
-    title: product.name,
+    title: `${product.brandName} ${product.name}`,
     description: product.shortDescription,
     path: `/product/${product.slug}`,
   });
@@ -35,13 +35,16 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     sku: product.id,
     category: product.category,
     url: `${siteConfig.url}/product/${product.slug}`,
-    brand: { '@type': 'Brand', name: siteConfig.name },
+    // The product's actual brand — ELVIC is the retailer/seller (see `offers`
+    // and the Organization JSON-LD in the root layout), not the manufacturer.
+    brand: { '@type': 'Brand', name: product.brandName },
     offers: {
       '@type': 'Offer',
       priceCurrency: 'USD',
       price: product.price,
       availability: 'https://schema.org/InStock',
       url: `${siteConfig.url}/product/${product.slug}`,
+      seller: { '@type': 'Organization', name: siteConfig.name },
     },
     ...(product.reviewCount > 0 && {
       aggregateRating: {
@@ -58,7 +61,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
-          { label: 'Shop', href: '/shop' },
+          { label: 'Brands', href: '/brands' },
+          { label: product.brandName, href: `/brands/${product.brand}` },
           { label: product.name },
         ]}
       />

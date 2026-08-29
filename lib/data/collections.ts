@@ -18,11 +18,11 @@ export const collections: Collection[] = [
     tone: 4,
   },
   {
-    slug: 'elvic-noir',
-    name: 'Elvic Noir',
+    slug: 'statement-pieces',
+    name: 'Statement Pieces',
     tagline: 'Black, refined.',
     description:
-      'A study in restraint. Elvic Noir explores tonal black across weight, texture and drape for those who let the cut speak.',
+      'A study in restraint. Statement Pieces gathers tonal black across weight, texture and drape, curated across brands for those who let the cut speak.',
     tone: 7,
   },
   {

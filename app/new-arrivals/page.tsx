@@ -21,7 +21,7 @@ export default function NewArrivalsPage() {
         <SectionHeading
           eyebrow="Just In"
           title="New Arrivals"
-          description="The latest additions to the Elvic wardrobe."
+          description="The latest pieces added to ELVIC, across every brand we carry."
         />
       </div>
       <ProductGrid products={newArrivals} showRating />

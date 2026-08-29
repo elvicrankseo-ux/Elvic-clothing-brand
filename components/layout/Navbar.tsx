@@ -9,10 +9,11 @@ import SearchOverlay from '@/components/layout/SearchOverlay';
 
 const NAV_LINKS = [
   { label: 'New Arrivals', href: '/new-arrivals' },
-  { label: 'Shop', href: '/shop' },
+  { label: 'Men', href: '/category/men' },
+  { label: 'Women', href: '/category/women' },
+  { label: 'Brands', href: '/brands' },
   { label: 'Collections', href: '/collections' },
-  { label: 'Lookbook', href: '/lookbook' },
-  { label: 'About', href: '/about' },
+  { label: 'Sale', href: '/sale' },
 ];
 
 export default function Navbar() {

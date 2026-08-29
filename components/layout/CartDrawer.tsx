@@ -77,11 +77,12 @@ export default function CartDrawer() {
                           onClick={closeCart}
                           className="h-24 w-20 shrink-0 overflow-hidden bg-bone"
                         >
-                          <PlaceholderImage tone={line.tone} label={line.name} />
+                          <PlaceholderImage tone={line.tone} label={`${line.brandName} ${line.name}`} />
                         </Link>
                         <div className="flex flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">
                             <Link href={`/product/${line.slug}`} onClick={closeCart} className="link-underline">
+                              <p className="text-eyebrow text-[10px] font-medium text-stone">{line.brandName}</p>
                               <p className="font-display text-sm text-ink">{line.name}</p>
                             </Link>
                             <button

@@ -29,21 +29,25 @@ export default function ProductCard({
           {/* Primary image, fades out on hover to reveal the secondary angle. */}
           <PlaceholderImage
             tone={product.tone}
-            label={product.name}
-            eyebrow={product.category}
+            label={`${product.brandName} ${product.name}`}
+            eyebrow={product.brandName}
             className="transition-opacity duration-500 ease-editorial group-hover:opacity-0"
           />
           <PlaceholderImage
             tone={(product.tone % 8) + 1}
             monogram={false}
-            eyebrow={product.category}
-            label={`${product.name} — alternate view`}
+            eyebrow={product.brandName}
+            label={`${product.brandName} ${product.name} — alternate view`}
             className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-editorial group-hover:opacity-100"
           />
         </Link>
 
         <div className="absolute right-3 top-3">
-          <WishlistButton productId={product.id} productName={product.name} size="sm" />
+          <WishlistButton
+            productId={product.id}
+            productName={`${product.brandName} ${product.name}`}
+            size="sm"
+          />
         </div>
 
         {(product.isNew || product.compareAtPrice) && (
@@ -98,7 +102,13 @@ export default function ProductCard({
       </div>
 
       <div className="mt-4 flex flex-1 flex-col">
-        <Link href={`/product/${product.slug}`} className="link-underline w-fit">
+        <Link
+          href={`/brands/${product.brand}`}
+          className="link-underline text-eyebrow w-fit text-[11px] font-medium text-stone hover:text-ink"
+        >
+          {product.brandName}
+        </Link>
+        <Link href={`/product/${product.slug}`} className="link-underline mt-1 w-fit">
           <h3 className="font-display text-base text-ink">{product.name}</h3>
         </Link>
         <p className="mt-1 text-xs text-stone">

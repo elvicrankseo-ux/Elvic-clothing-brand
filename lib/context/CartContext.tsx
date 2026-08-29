@@ -11,7 +11,9 @@ import {
 } from 'react';
 import { CartLine, Product } from '@/lib/types';
 
-const STORAGE_KEY = 'elvic-cart-v1';
+// Bumped to v2 when `brandName` was added to CartLine — avoids rendering
+// "undefined" for carts saved by the pre-multi-brand version of the site.
+const STORAGE_KEY = 'elvic-cart-v2';
 
 interface CartContextValue {
   lines: CartLine[];
@@ -77,6 +79,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             productId: product.id,
             slug: product.slug,
             name: product.name,
+            brandName: product.brandName,
             price: product.price,
             size,
             color,

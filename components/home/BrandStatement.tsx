@@ -9,10 +9,10 @@ export default function BrandStatement() {
           It&rsquo;s how you enter the world.
         </h2>
         <p className="mt-8 max-w-xl text-base leading-relaxed text-bone/75">
-          At ELVIC, every piece begins with a question: what does confidence feel like on the
-          body? We design for the moment before anyone speaks — the line of a shoulder, the fall
-          of a trouser, the quiet weight of good fabric. Nothing is decorative. Everything is
-          intentional.
+          Every piece we bring onto ELVIC is chosen with the same question: what does confidence
+          feel like on the body? We look for the moment before anyone speaks — the line of a
+          shoulder, the fall of a trouser, the quiet weight of good fabric — and gather the
+          brands that get it right, in one place.
         </p>
       </div>
     </section>

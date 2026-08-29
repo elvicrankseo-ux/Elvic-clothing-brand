@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import Link from 'next/link';
 import { Product } from '@/lib/types';
 import { formatPrice, cn } from '@/lib/utils';
 import { useCart } from '@/lib/context/CartContext';
@@ -56,11 +57,17 @@ export default function ProductDetailClient({
   return (
     <>
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <ProductGallery tone={product.tone} name={product.name} />
+        <ProductGallery tone={product.tone} name={`${product.brandName} ${product.name}`} />
 
         <div className="pb-24 lg:pb-0">
-          <p className="text-eyebrow text-xs font-medium text-stone">{product.category}</p>
+          <Link
+            href={`/brands/${product.brand}`}
+            className="link-underline text-eyebrow text-xs font-medium text-stone hover:text-ink"
+          >
+            {product.brandName}
+          </Link>
           <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl">{product.name}</h1>
+          <p className="mt-1 text-xs text-stone">{product.category}</p>
 
           <div className="mt-3 flex items-center gap-3">
             <span className="text-lg text-ink">{formatPrice(product.price)}</span>
@@ -161,7 +168,7 @@ export default function ProductDetailClient({
             </Button>
             <WishlistButton
               productId={product.id}
-              productName={product.name}
+              productName={`${product.brandName} ${product.name}`}
               className="h-14 w-14 border border-line bg-transparent hover:bg-bone"
             />
           </div>

@@ -37,8 +37,8 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.3, ease: [0.65, 0, 0.35, 1] }}
           className="mt-6 max-w-md text-base leading-relaxed text-bone/85"
         >
-          Considered pieces, cut with intention. ELVIC designs for people who want their
-          clothing to speak before they do.
+          Considered pieces, curated with intention. ELVIC brings together the labels worth
+          wearing — for people who want their clothing to speak before they do.
         </motion.p>
 
         <motion.div

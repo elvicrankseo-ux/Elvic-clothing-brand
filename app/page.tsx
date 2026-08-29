@@ -2,11 +2,14 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Hero from '@/components/home/Hero';
 import BrandStatement from '@/components/home/BrandStatement';
+import FeaturedBrands from '@/components/home/FeaturedBrands';
 import FeaturedCollection from '@/components/home/FeaturedCollection';
 import CategoryCards from '@/components/home/CategoryCards';
+import DiscoverBrands from '@/components/home/DiscoverBrands';
 import CampaignSection from '@/components/home/CampaignSection';
 import LookbookPreview from '@/components/home/LookbookPreview';
 import BrandStory from '@/components/home/BrandStory';
+import TrustSection from '@/components/TrustSection';
 import SocialProof from '@/components/home/SocialProof';
 import Newsletter from '@/components/Newsletter';
 import SectionHeading from '@/components/ui/SectionHeading';
@@ -18,7 +21,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Elvic Clothing | Wear Your Identity',
   description:
-    'ELVIC CLOTHING is a modern premium fashion house. Shop new arrivals, signature tailoring and seasonal collections designed for confidence and identity.',
+    'ELVIC CLOTHING is a premium multi-brand fashion destination. Shop new arrivals and curated collections from a considered selection of fashion brands, all in one place.',
   path: '/',
 });
 
@@ -37,7 +40,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Just In"
               title="New Arrivals"
-              description="The latest additions to the Elvic wardrobe — released in small, considered drops."
+              description="The latest pieces added to ELVIC — sourced in small, considered drops across brands."
             />
             <Link href="/new-arrivals" className="link-underline text-eyebrow shrink-0 text-xs font-medium text-ink">
               View All
@@ -50,6 +53,8 @@ export default function HomePage() {
       </section>
 
       <BrandStatement />
+
+      <FeaturedBrands />
 
       <FeaturedCollection collection={featuredCollection} />
 
@@ -73,11 +78,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      <DiscoverBrands />
+
       <CampaignSection />
 
       <LookbookPreview />
 
       <BrandStory />
+
+      <TrustSection />
 
       <SocialProof />
 

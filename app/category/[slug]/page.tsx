@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import PlaceholderImage from '@/components/ui/PlaceholderImage';
-import ProductGrid from '@/components/product/ProductGrid';
+import ShopClient from '@/components/shop/ShopClient';
 import { categories, getCategoryBySlug } from '@/lib/data/categories';
 import { getProductsByCategory } from '@/lib/data/products';
 import { buildMetadata } from '@/lib/seo';
@@ -47,7 +48,9 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
       </section>
 
       <div className="container-elvic py-16 md:py-20">
-        <ProductGrid products={categoryProducts} showRating />
+        <Suspense fallback={<div className="py-24 text-center text-sm text-stone">Loading catalog…</div>}>
+          <ShopClient products={categoryProducts} hideCategoryFilter />
+        </Suspense>
       </div>
     </div>
   );
