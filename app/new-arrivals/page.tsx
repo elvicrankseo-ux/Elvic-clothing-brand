@@ -19,9 +19,10 @@ export default function NewArrivalsPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'New Arrivals' }]} />
       <div className="mt-6 mb-12">
         <SectionHeading
+          as="h1"
           eyebrow="Just In"
           title="New Arrivals"
-          description="The latest additions to the Elvic wardrobe."
+          description="The latest pieces added to ELVIC, across every brand we carry."
         />
       </div>
       <ProductGrid products={newArrivals} showRating />

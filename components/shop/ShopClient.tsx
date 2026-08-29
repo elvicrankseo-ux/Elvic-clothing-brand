@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Product } from '@/lib/types';
 import { categories } from '@/lib/data/categories';
 import ProductGrid from '@/components/product/ProductGrid';
-import { cn } from '@/lib/utils';
+import { cn, formatPrice } from '@/lib/utils';
 
 type SortKey = 'featured' | 'new' | 'price-asc' | 'price-desc' | 'best-selling';
 
@@ -19,7 +19,17 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
 
 const PAGE_SIZE = 12;
 
-export default function ShopClient({ products }: { products: Product[] }) {
+export default function ShopClient({
+  products,
+  hideCategoryFilter = false,
+  hideBrandFilter = false,
+}: {
+  products: Product[];
+  /** Hide the Category filter when the page is already scoped to one category. */
+  hideCategoryFilter?: boolean;
+  /** Hide the Brand filter when the page is already scoped to one brand. */
+  hideBrandFilter?: boolean;
+}) {
   const searchParams = useSearchParams();
 
   const allSizes = useMemo(
@@ -30,10 +40,18 @@ export default function ShopClient({ products }: { products: Product[] }) {
     () => Array.from(new Set(products.flatMap((p) => p.colors.map((c) => c.name)))),
     [products]
   );
+  const allBrands = useMemo(
+    () =>
+      Array.from(new Set(products.map((p) => p.brandName))).sort((a, b) => a.localeCompare(b)),
+    [products]
+  );
 
   const [query, setQuery] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<string[]>(
     searchParams.get('category') ? [searchParams.get('category') as string] : []
+  );
+  const [selectedBrands, setSelectedBrands] = useState<string[]>(
+    searchParams.get('brand') ? [searchParams.get('brand') as string] : []
   );
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
@@ -51,8 +69,12 @@ export default function ShopClient({ products }: { products: Product[] }) {
 
   const filtered = useMemo(() => {
     let result = products.filter((p) => {
-      if (query && !p.name.toLowerCase().includes(query.toLowerCase())) return false;
+      if (query) {
+        const q = query.toLowerCase();
+        if (!p.name.toLowerCase().includes(q) && !p.brandName.toLowerCase().includes(q)) return false;
+      }
       if (selectedCategories.length && !selectedCategories.includes(p.category)) return false;
+      if (selectedBrands.length && !selectedBrands.includes(p.brandName)) return false;
       if (selectedSizes.length && !p.sizes.some((s) => selectedSizes.includes(s))) return false;
       if (selectedColors.length && !p.colors.some((c) => selectedColors.includes(c.name))) return false;
       if (p.price > maxPrice) return false;
@@ -77,13 +99,14 @@ export default function ShopClient({ products }: { products: Product[] }) {
     }
 
     return result;
-  }, [products, query, selectedCategories, selectedSizes, selectedColors, maxPrice, sort]);
+  }, [products, query, selectedCategories, selectedBrands, selectedSizes, selectedColors, maxPrice, sort]);
 
   const visibleProducts = filtered.slice(0, visibleCount);
 
   function clearAll() {
     setQuery('');
     setSelectedCategories([]);
+    setSelectedBrands([]);
     setSelectedSizes([]);
     setSelectedColors([]);
     setMaxPrice(300);
@@ -91,7 +114,11 @@ export default function ShopClient({ products }: { products: Product[] }) {
   }
 
   const activeFilterCount =
-    selectedCategories.length + selectedSizes.length + selectedColors.length + (maxPrice < 300 ? 1 : 0);
+    selectedCategories.length +
+    selectedBrands.length +
+    selectedSizes.length +
+    selectedColors.length +
+    (maxPrice < 300 ? 1 : 0);
 
   return (
     <div className="grid gap-10 lg:grid-cols-[260px_1fr]">
@@ -122,27 +149,48 @@ export default function ShopClient({ products }: { products: Product[] }) {
                 setQuery(e.target.value);
                 setVisibleCount(PAGE_SIZE);
               }}
-              placeholder="Search products…"
+              placeholder="Search products or brands…"
               className="h-11 w-full border border-line bg-transparent px-3 text-sm outline-none placeholder:text-stone focus-visible:border-ink"
             />
           </div>
 
-          <fieldset>
-            <legend className="text-eyebrow mb-3 text-xs font-medium text-stone">Category</legend>
-            <div className="space-y-2.5">
-              {categories.map((c) => (
-                <label key={c.slug} className="flex cursor-pointer items-center gap-2.5 text-sm text-graphite">
-                  <input
-                    type="checkbox"
-                    checked={selectedCategories.includes(c.slug)}
-                    onChange={() => toggle(selectedCategories, c.slug, setSelectedCategories)}
-                    className="h-4 w-4 accent-ink"
-                  />
-                  {c.name}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          {!hideCategoryFilter && (
+            <fieldset>
+              <legend className="text-eyebrow mb-3 text-xs font-medium text-stone">Category</legend>
+              <div className="space-y-2.5">
+                {categories.map((c) => (
+                  <label key={c.slug} className="flex cursor-pointer items-center gap-2.5 text-sm text-graphite">
+                    <input
+                      type="checkbox"
+                      checked={selectedCategories.includes(c.slug)}
+                      onChange={() => toggle(selectedCategories, c.slug, setSelectedCategories)}
+                      className="h-4 w-4 accent-ink"
+                    />
+                    {c.name}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {!hideBrandFilter && allBrands.length > 0 && (
+            <fieldset>
+              <legend className="text-eyebrow mb-3 text-xs font-medium text-stone">Brand</legend>
+              <div className="max-h-56 space-y-2.5 overflow-y-auto pr-1">
+                {allBrands.map((brand) => (
+                  <label key={brand} className="flex cursor-pointer items-center gap-2.5 text-sm text-graphite">
+                    <input
+                      type="checkbox"
+                      checked={selectedBrands.includes(brand)}
+                      onChange={() => toggle(selectedBrands, brand, setSelectedBrands)}
+                      className="h-4 w-4 accent-ink"
+                    />
+                    {brand}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
 
           <fieldset>
             <legend className="text-eyebrow mb-3 text-xs font-medium text-stone">Size</legend>
@@ -194,7 +242,7 @@ export default function ShopClient({ products }: { products: Product[] }) {
 
           <fieldset>
             <legend className="text-eyebrow mb-3 text-xs font-medium text-stone">
-              Max Price: ${maxPrice}
+              Max Price: {formatPrice(maxPrice, products[0]?.currency)}
             </legend>
             <input
               type="range"

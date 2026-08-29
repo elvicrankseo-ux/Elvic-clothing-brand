@@ -4,7 +4,7 @@ export const siteConfig = {
   name: 'ELVIC CLOTHING',
   shortName: 'ELVIC',
   description:
-    'ELVIC CLOTHING is a modern premium fashion house designing considered, confident pieces for people who want to look distinctive. Explore new arrivals, signature tailoring and seasonal collections.',
+    'ELVIC CLOTHING is a premium multi-brand fashion destination — curated new arrivals, seasonal edits and signature tailoring from a considered selection of fashion brands, all in one place.',
   url: 'https://www.elvicclothing.com',
   ogImage: '/og-image.png',
   social: {

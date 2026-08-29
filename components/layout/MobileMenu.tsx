@@ -11,8 +11,6 @@ interface MobileMenuProps {
 }
 
 const CATEGORY_LINKS = [
-  { label: 'Men', href: '/category/men' },
-  { label: 'Women', href: '/category/women' },
   { label: 'Unisex', href: '/category/unisex' },
   { label: 'Accessories', href: '/category/accessories' },
 ];
@@ -80,8 +78,13 @@ export default function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) 
               </ul>
 
               <div className="mt-8 border-t border-line pt-6">
-                <p className="text-eyebrow mb-3 text-xs font-medium text-stone">Shop by Category</p>
+                <p className="text-eyebrow mb-3 text-xs font-medium text-stone">More to Shop</p>
                 <ul className="space-y-3">
+                  <li>
+                    <Link href="/shop" onClick={onClose} className="text-sm text-graphite hover:text-ink">
+                      Shop All
+                    </Link>
+                  </li>
                   {CATEGORY_LINKS.map((link) => (
                     <li key={link.href}>
                       <Link href={link.href} onClick={onClose} className="text-sm text-graphite hover:text-ink">
@@ -89,10 +92,20 @@ export default function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) 
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <Link href="/lookbook" onClick={onClose} className="text-sm text-graphite hover:text-ink">
+                      Lookbook
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/about" onClick={onClose} className="text-sm text-graphite hover:text-ink">
+                      About
+                    </Link>
+                  </li>
                 </ul>
               </div>
 
-              <div className="mt-8 flex items-center gap-6 border-t border-line pt-6">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
                 <Link href="/account" onClick={onClose} className="text-xs text-eyebrow text-graphite hover:text-ink">
                   Account
                 </Link>

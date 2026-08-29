@@ -6,8 +6,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { products } from '@/lib/data/products';
 import { collections } from '@/lib/data/collections';
 import { categories } from '@/lib/data/categories';
+import { getActiveBrands } from '@/lib/data/brands';
 import { formatPrice } from '@/lib/utils';
-import PlaceholderImage from '@/components/ui/PlaceholderImage';
+import ProductImage from '@/components/ui/ProductImage';
+
+const brands = getActiveBrands();
 
 export default function SearchOverlay({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [query, setQuery] = useState('');
@@ -31,16 +34,19 @@ export default function SearchOverlay({ isOpen, onClose }: { isOpen: boolean; on
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return { products: [], collections: [], categories: [] };
+    if (!q) return { products: [], collections: [], categories: [], brands: [] };
     return {
-      products: products.filter((p) => p.name.toLowerCase().includes(q)).slice(0, 6),
+      products: products
+        .filter((p) => p.name.toLowerCase().includes(q) || p.brandName.toLowerCase().includes(q))
+        .slice(0, 6),
       collections: collections.filter((c) => c.name.toLowerCase().includes(q)).slice(0, 3),
       categories: categories.filter((c) => c.name.toLowerCase().includes(q)).slice(0, 4),
+      brands: brands.filter((b) => b.name.toLowerCase().includes(q)).slice(0, 4),
     };
   }, [query]);
 
   const hasResults =
-    results.products.length + results.collections.length + results.categories.length > 0;
+    results.products.length + results.collections.length + results.categories.length + results.brands.length > 0;
 
   return (
     <AnimatePresence>
@@ -87,12 +93,31 @@ export default function SearchOverlay({ isOpen, onClose }: { isOpen: boolean; on
           <div className="container-elvic flex-1 overflow-y-auto py-8">
             {!query && (
               <p className="text-sm text-stone">
-                Try &ldquo;Hoodie&rdquo;, &ldquo;Tailored&rdquo;, &ldquo;Women&rdquo; or &ldquo;Noir&rdquo;.
+                Try &ldquo;Versace&rdquo;, &ldquo;Hoodie&rdquo;, &ldquo;Women&rdquo; or &ldquo;Tommy&rdquo;.
               </p>
             )}
 
             {query && !hasResults && (
               <p className="text-sm text-stone">No results for &ldquo;{query}&rdquo;. Try another term.</p>
+            )}
+
+            {results.brands.length > 0 && (
+              <div className="mb-8">
+                <p className="text-eyebrow mb-3 text-xs font-medium text-stone">Brands</p>
+                <ul className="flex flex-wrap gap-2">
+                  {results.brands.map((b) => (
+                    <li key={b.slug}>
+                      <Link
+                        href={`/brands/${b.slug}`}
+                        onClick={onClose}
+                        className="border border-line px-4 py-2 text-sm text-ink hover:border-ink"
+                      >
+                        {b.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
 
             {results.categories.length > 0 && (
@@ -140,11 +165,18 @@ export default function SearchOverlay({ isOpen, onClose }: { isOpen: boolean; on
                   {results.products.map((p) => (
                     <li key={p.id}>
                       <Link href={`/product/${p.slug}`} onClick={onClose} className="group block">
-                        <div className="aspect-[3/4] overflow-hidden bg-bone">
-                          <PlaceholderImage tone={p.tone} label={p.name} />
+                        <div className="relative aspect-[3/4] overflow-hidden bg-bone">
+                          <ProductImage
+                            src={p.images?.primary}
+                            tone={p.tone}
+                            alt={`${p.brandName} ${p.name}`}
+                            label={`${p.brandName} ${p.name}`}
+                            sizes="150px"
+                          />
                         </div>
-                        <p className="mt-2 text-sm text-ink">{p.name}</p>
-                        <p className="text-xs text-stone">{formatPrice(p.price)}</p>
+                        <p className="mt-2 text-xs text-stone">{p.brandName}</p>
+                        <p className="text-sm text-ink">{p.name}</p>
+                        <p className="text-xs text-stone">{formatPrice(p.price, p.currency)}</p>
                       </Link>
                     </li>
                   ))}

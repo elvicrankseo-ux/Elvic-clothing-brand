@@ -7,6 +7,8 @@ import { formatPrice } from '@/lib/utils';
 import Button from '@/components/ui/Button';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 
+const CHECKOUT_CRUMBS = [{ label: 'Home', href: '/' }, { label: 'Bag', href: '/cart' }, { label: 'Checkout' }];
+
 const FREE_SHIPPING_THRESHOLD = 150;
 const FLAT_SHIPPING = 8;
 
@@ -15,6 +17,7 @@ export default function CheckoutPage() {
   const [submitted, setSubmitted] = useState(false);
   const shipping = lines.length === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_SHIPPING;
   const total = subtotal + shipping;
+  const currency = lines[0]?.currency;
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,11 +27,18 @@ export default function CheckoutPage() {
 
   if (lines.length === 0 && !submitted) {
     return (
-      <div className="container-elvic py-24 text-center">
-        <p className="text-lg text-graphite">Your bag is empty — there&rsquo;s nothing to check out yet.</p>
-        <Button href="/shop" className="mt-6">
-          Shop Collection
-        </Button>
+      <div className="container-elvic py-10 md:py-14">
+        <Breadcrumbs items={CHECKOUT_CRUMBS} />
+        <div className="flex flex-col items-center gap-3 py-20 text-center">
+          <p className="text-eyebrow text-xs font-medium text-stone">Checkout</p>
+          <h1 className="font-display text-3xl text-ink sm:text-4xl">Your bag is empty</h1>
+          <p className="max-w-sm text-sm leading-relaxed text-graphite">
+            There&rsquo;s nothing to check out yet — discover something worth wearing first.
+          </p>
+          <Button href="/new-arrivals" className="mt-2">
+            Shop New Arrivals
+          </Button>
+        </div>
       </div>
     );
   }
@@ -51,7 +61,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="container-elvic py-10 md:py-14">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Bag', href: '/cart' }, { label: 'Checkout' }]} />
+      <Breadcrumbs items={CHECKOUT_CRUMBS} />
       <h1 className="mt-6 font-display text-4xl text-ink">Checkout</h1>
       <p className="mt-3 max-w-lg text-sm text-graphite">
         This is a demonstration checkout flow. No payment will be processed and no order will be
@@ -102,24 +112,24 @@ export default function CheckoutPage() {
             {lines.map((line) => (
               <li key={`${line.productId}-${line.size}-${line.color}`} className="flex justify-between">
                 <span>
-                  {line.name} ({line.color}/{line.size}) &times; {line.quantity}
+                  {line.brandName} {line.name} ({line.color}/{line.size}) &times; {line.quantity}
                 </span>
-                <span className="text-ink">{formatPrice(line.price * line.quantity)}</span>
+                <span className="text-ink">{formatPrice(line.price * line.quantity, line.currency)}</span>
               </li>
             ))}
           </ul>
           <dl className="mt-6 space-y-3 border-t border-line pt-4 text-sm">
             <div className="flex justify-between">
               <dt className="text-graphite">Subtotal</dt>
-              <dd className="text-ink">{formatPrice(subtotal)}</dd>
+              <dd className="text-ink">{formatPrice(subtotal, currency)}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-graphite">Shipping</dt>
-              <dd className="text-ink">{shipping === 0 ? 'Free' : formatPrice(shipping)}</dd>
+              <dd className="text-ink">{shipping === 0 ? 'Free' : formatPrice(shipping, currency)}</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-3 text-base">
               <dt className="text-ink">Total</dt>
-              <dd className="text-ink">{formatPrice(total)}</dd>
+              <dd className="text-ink">{formatPrice(total, currency)}</dd>
             </div>
           </dl>
           <p className="mt-4 text-xs text-stone">

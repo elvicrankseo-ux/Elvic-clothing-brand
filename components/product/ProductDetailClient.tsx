@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import Link from 'next/link';
 import { Product } from '@/lib/types';
 import { formatPrice, cn } from '@/lib/utils';
 import { useCart } from '@/lib/context/CartContext';
@@ -31,6 +32,8 @@ export default function ProductDetailClient({
   const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>('Description');
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [added, setAdded] = useState(false);
+  const soldOut = product.availability === 'out_of_stock';
+  const lowStock = product.availability === 'low_stock';
 
   function requireSize(): boolean {
     if (!selectedSize) {
@@ -41,14 +44,14 @@ export default function ProductDetailClient({
   }
 
   function handleAddToBag() {
-    if (!requireSize() || !selectedSize) return;
+    if (soldOut || !requireSize() || !selectedSize) return;
     addItem(product, selectedSize, selectedColor, quantity);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   }
 
   function handleBuyNow() {
-    if (!requireSize() || !selectedSize) return;
+    if (soldOut || !requireSize() || !selectedSize) return;
     addItem(product, selectedSize, selectedColor, quantity);
     router.push('/cart');
   }
@@ -56,19 +59,34 @@ export default function ProductDetailClient({
   return (
     <>
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <ProductGallery tone={product.tone} name={product.name} />
+        <ProductGallery tone={product.tone} name={`${product.brandName} ${product.name}`} images={product.images} />
 
         <div className="pb-24 lg:pb-0">
-          <p className="text-eyebrow text-xs font-medium text-stone">{product.category}</p>
+          <Link
+            href={`/brands/${product.brand}`}
+            className="link-underline text-eyebrow text-xs font-medium text-stone hover:text-ink"
+          >
+            {product.brandName}
+          </Link>
           <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl">{product.name}</h1>
+          <p className="mt-1 text-xs text-stone">{product.category}</p>
 
           <div className="mt-3 flex items-center gap-3">
-            <span className="text-lg text-ink">{formatPrice(product.price)}</span>
+            <span className="text-lg text-ink">{formatPrice(product.price, product.currency)}</span>
             {product.compareAtPrice && (
-              <span className="text-sm text-stone line-through">{formatPrice(product.compareAtPrice)}</span>
+              <span className="text-sm text-stone line-through">
+                {formatPrice(product.compareAtPrice, product.currency)}
+              </span>
             )}
             <span className="text-xs text-stone">Demo pricing</span>
           </div>
+
+          {soldOut && (
+            <p className="mt-3 text-eyebrow text-xs font-medium text-stone">Currently sold out</p>
+          )}
+          {lowStock && (
+            <p className="mt-3 text-eyebrow text-xs font-medium text-rust">Only a few left</p>
+          )}
 
           {product.reviewCount > 0 && (
             <div className="mt-3">
@@ -153,25 +171,25 @@ export default function ProductDetailClient({
 
           {/* Actions */}
           <div className="mt-10 hidden gap-3 sm:flex">
-            <Button variant="primary" size="lg" onClick={handleAddToBag} className="flex-1">
-              {added ? 'Added to Bag' : 'Add to Bag'}
+            <Button variant="primary" size="lg" onClick={handleAddToBag} disabled={soldOut} className="flex-1">
+              {soldOut ? 'Sold Out' : added ? 'Added to Bag' : 'Add to Bag'}
             </Button>
-            <Button variant="secondary" size="lg" onClick={handleBuyNow} className="flex-1">
+            <Button variant="secondary" size="lg" onClick={handleBuyNow} disabled={soldOut} className="flex-1">
               Buy Now
             </Button>
             <WishlistButton
               productId={product.id}
-              productName={product.name}
+              productName={`${product.brandName} ${product.name}`}
               className="h-14 w-14 border border-line bg-transparent hover:bg-bone"
             />
           </div>
 
           {/* Mobile sticky actions */}
           <div className="fixed inset-x-0 bottom-0 z-30 flex gap-3 border-t border-line bg-ivory p-4 sm:hidden">
-            <Button variant="primary" onClick={handleAddToBag} className="flex-1">
-              {added ? 'Added' : 'Add to Bag'}
+            <Button variant="primary" onClick={handleAddToBag} disabled={soldOut} className="flex-1">
+              {soldOut ? 'Sold Out' : added ? 'Added' : 'Add to Bag'}
             </Button>
-            <Button variant="secondary" onClick={handleBuyNow} className="flex-1">
+            <Button variant="secondary" onClick={handleBuyNow} disabled={soldOut} className="flex-1">
               Buy Now
             </Button>
           </div>

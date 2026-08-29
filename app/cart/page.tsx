@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCart } from '@/lib/context/CartContext';
 import { formatPrice } from '@/lib/utils';
-import PlaceholderImage from '@/components/ui/PlaceholderImage';
+import ProductImage from '@/components/ui/ProductImage';
 import Button from '@/components/ui/Button';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 
@@ -14,6 +14,7 @@ export default function CartPage() {
   const { lines, updateQuantity, removeItem, subtotal } = useCart();
   const shipping = lines.length === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_SHIPPING;
   const total = subtotal + shipping;
+  const currency = lines[0]?.currency;
 
   return (
     <div className="container-elvic py-10 md:py-14">
@@ -21,9 +22,14 @@ export default function CartPage() {
       <h1 className="mt-6 font-display text-4xl text-ink">Shopping Bag</h1>
 
       {lines.length === 0 ? (
-        <div className="mt-16 flex flex-col items-center gap-6 py-16 text-center">
-          <p className="text-lg text-graphite">Your bag is currently empty.</p>
-          <Button href="/shop">Shop Collection</Button>
+        <div className="mt-16 flex flex-col items-center gap-3 py-16 text-center">
+          <p className="font-display text-2xl text-ink">Your bag is empty</p>
+          <p className="max-w-sm text-sm leading-relaxed text-graphite">
+            Discover something worth wearing.
+          </p>
+          <Button href="/new-arrivals" className="mt-2">
+            Shop New Arrivals
+          </Button>
         </div>
       ) : (
         <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_360px]">
@@ -32,20 +38,27 @@ export default function CartPage() {
               const key = `${line.productId}-${line.size}-${line.color}`;
               return (
                 <li key={key} className="flex gap-5 py-6">
-                  <Link href={`/product/${line.slug}`} className="h-32 w-24 shrink-0 overflow-hidden bg-bone sm:h-40 sm:w-32">
-                    <PlaceholderImage tone={line.tone} label={line.name} />
+                  <Link href={`/product/${line.slug}`} className="relative h-32 w-24 shrink-0 overflow-hidden bg-bone sm:h-40 sm:w-32">
+                    <ProductImage
+                      src={line.image}
+                      tone={line.tone}
+                      alt={`${line.brandName} ${line.name}`}
+                      label={`${line.brandName} ${line.name}`}
+                      sizes="128px"
+                    />
                   </Link>
                   <div className="flex flex-1 flex-col">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <Link href={`/product/${line.slug}`} className="link-underline">
+                          <p className="text-eyebrow text-[11px] font-medium text-stone">{line.brandName}</p>
                           <p className="font-display text-lg text-ink">{line.name}</p>
                         </Link>
                         <p className="mt-1 text-sm text-stone">
                           {line.color} / {line.size}
                         </p>
                       </div>
-                      <p className="text-sm text-ink">{formatPrice(line.price)}</p>
+                      <p className="text-sm text-ink">{formatPrice(line.price, line.currency)}</p>
                     </div>
 
                     <div className="mt-auto flex items-center justify-between pt-4">
@@ -89,20 +102,20 @@ export default function CartPage() {
             <dl className="mt-6 space-y-3 text-sm">
               <div className="flex justify-between">
                 <dt className="text-graphite">Subtotal</dt>
-                <dd className="text-ink">{formatPrice(subtotal)}</dd>
+                <dd className="text-ink">{formatPrice(subtotal, currency)}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-graphite">Shipping estimate</dt>
-                <dd className="text-ink">{shipping === 0 ? 'Free' : formatPrice(shipping)}</dd>
+                <dd className="text-ink">{shipping === 0 ? 'Free' : formatPrice(shipping, currency)}</dd>
               </div>
               {subtotal < FREE_SHIPPING_THRESHOLD && (
                 <p className="text-xs text-stone">
-                  Add {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} more for free shipping.
+                  Add {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal, currency)} more for free shipping.
                 </p>
               )}
               <div className="flex justify-between border-t border-line pt-3 text-base">
                 <dt className="text-ink">Total</dt>
-                <dd className="text-ink">{formatPrice(total)}</dd>
+                <dd className="text-ink">{formatPrice(total, currency)}</dd>
               </div>
             </dl>
             <Button href="/checkout" className="mt-6 w-full">

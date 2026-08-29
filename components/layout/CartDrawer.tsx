@@ -1,15 +1,20 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCart } from '@/lib/context/CartContext';
 import { formatPrice } from '@/lib/utils';
-import PlaceholderImage from '@/components/ui/PlaceholderImage';
+import ProductImage from '@/components/ui/ProductImage';
 import Button from '@/components/ui/Button';
 
 export default function CartDrawer() {
   const { isOpen, closeCart, lines, updateQuantity, removeItem, subtotal, itemCount } = useCart();
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (isOpen) closeRef.current?.focus();
+  }, [isOpen]);
 
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
@@ -43,6 +48,7 @@ export default function CartDrawer() {
                 Shopping Bag {itemCount > 0 && `(${itemCount})`}
               </h2>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={closeCart}
                 aria-label="Close bag"
@@ -55,10 +61,14 @@ export default function CartDrawer() {
             </div>
 
             {lines.length === 0 ? (
-              <div className="flex flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
-                <p className="font-display text-xl text-ink">Your bag is empty</p>
-                <Button href="/shop" variant="secondary" onClick={closeCart}>
-                  Shop Collection
+              <div className="flex flex-1 flex-col items-center justify-center gap-3 px-5 text-center">
+                <p className="text-eyebrow text-xs font-medium text-stone">Your Bag</p>
+                <p className="font-display text-2xl text-ink">Your bag is empty</p>
+                <p className="max-w-[240px] text-sm leading-relaxed text-graphite">
+                  Discover something worth wearing.
+                </p>
+                <Button href="/new-arrivals" variant="secondary" onClick={closeCart} className="mt-2">
+                  Shop New Arrivals
                 </Button>
               </div>
             ) : (
@@ -71,13 +81,20 @@ export default function CartDrawer() {
                         <Link
                           href={`/product/${line.slug}`}
                           onClick={closeCart}
-                          className="h-24 w-20 shrink-0 overflow-hidden bg-bone"
+                          className="relative h-24 w-20 shrink-0 overflow-hidden bg-bone"
                         >
-                          <PlaceholderImage tone={line.tone} label={line.name} />
+                          <ProductImage
+                            src={line.image}
+                            tone={line.tone}
+                            alt={`${line.brandName} ${line.name}`}
+                            label={`${line.brandName} ${line.name}`}
+                            sizes="80px"
+                          />
                         </Link>
                         <div className="flex flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">
                             <Link href={`/product/${line.slug}`} onClick={closeCart} className="link-underline">
+                              <p className="text-eyebrow text-[10px] font-medium text-stone">{line.brandName}</p>
                               <p className="font-display text-sm text-ink">{line.name}</p>
                             </Link>
                             <button
@@ -116,7 +133,9 @@ export default function CartDrawer() {
                                 +
                               </button>
                             </div>
-                            <span className="text-sm text-ink">{formatPrice(line.price * line.quantity)}</span>
+                            <span className="text-sm text-ink">
+                              {formatPrice(line.price * line.quantity, line.currency)}
+                            </span>
                           </div>
                         </div>
                       </li>
@@ -127,7 +146,7 @@ export default function CartDrawer() {
                 <div className="border-t border-line px-5 py-6">
                   <div className="mb-4 flex items-center justify-between text-sm">
                     <span className="text-graphite">Subtotal</span>
-                    <span className="text-ink">{formatPrice(subtotal)}</span>
+                    <span className="text-ink">{formatPrice(subtotal, lines[0]?.currency)}</span>
                   </div>
                   <p className="mb-4 text-xs text-stone">Shipping and taxes calculated at checkout.</p>
                   <Button href="/cart" onClick={closeCart} className="w-full">

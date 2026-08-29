@@ -16,7 +16,7 @@ export default function CollectionsPage() {
     <div className="container-elvic py-10 md:py-14">
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Collections' }]} />
       <div className="mt-6 mb-12">
-        <SectionHeading eyebrow="Curated" title="Collections" />
+        <SectionHeading as="h1" eyebrow="Curated" title="Collections" />
       </div>
       <div className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2">
         {collections.map((collection) => (

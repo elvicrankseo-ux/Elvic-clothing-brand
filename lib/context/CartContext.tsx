@@ -11,7 +11,11 @@ import {
 } from 'react';
 import { CartLine, Product } from '@/lib/types';
 
-const STORAGE_KEY = 'elvic-cart-v1';
+// Bumped each time CartLine's shape changes, so an old saved cart doesn't
+// get read back with fields missing — most importantly `currency`, since
+// Intl.NumberFormat throws if `style: 'currency'` is used without one.
+// v2: added `brandName`. v3: added `currency` and `image`.
+const STORAGE_KEY = 'elvic-cart-v3';
 
 interface CartContextValue {
   lines: CartLine[];
@@ -77,11 +81,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
             productId: product.id,
             slug: product.slug,
             name: product.name,
+            brandName: product.brandName,
             price: product.price,
+            currency: product.currency,
             size,
             color,
             quantity,
             tone: product.tone,
+            image: product.images?.primary,
           },
         ];
       });
