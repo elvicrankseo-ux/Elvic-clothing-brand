@@ -16,6 +16,14 @@ import { Brand } from '@/lib/types';
  * history — and should be replaced with verified, brand-approved
  * copy before launch. Real product counts are computed from the
  * (also demo) product catalog via `getProductsByBrand`.
+ *
+ * `logo`/`heroImage`/`cardImage` are intentionally left unset on every
+ * entry below — do not use real third-party brand logos or imagery
+ * without permission. Once ELVIC has licensed/approved assets for a
+ * brand, add the URL and every surface that renders that brand
+ * (BrandCard, the brand hero, FeaturedBrands, DiscoverBrands) will use
+ * it automatically; until then they fall back to the tone-based
+ * placeholder, same as products without real photography.
  */
 export const brands: Brand[] = [
   {
@@ -31,6 +39,7 @@ export const brands: Brand[] = [
     ],
     tone: 4,
     featured: true,
+    active: true,
   },
   {
     slug: 'ashluxe',
@@ -45,6 +54,7 @@ export const brands: Brand[] = [
     ],
     tone: 7,
     featured: true,
+    active: true,
   },
   {
     slug: 'versace',
@@ -59,6 +69,7 @@ export const brands: Brand[] = [
     ],
     tone: 8,
     featured: true,
+    active: true,
   },
   {
     slug: 'nike',
@@ -73,6 +84,7 @@ export const brands: Brand[] = [
     ],
     tone: 5,
     featured: false,
+    active: true,
   },
   {
     slug: 'adidas',
@@ -87,6 +99,7 @@ export const brands: Brand[] = [
     ],
     tone: 6,
     featured: false,
+    active: true,
   },
   {
     slug: 'calvin-klein',
@@ -101,6 +114,7 @@ export const brands: Brand[] = [
     ],
     tone: 1,
     featured: false,
+    active: true,
   },
   {
     slug: 'ralph-lauren',
@@ -115,6 +129,7 @@ export const brands: Brand[] = [
     ],
     tone: 3,
     featured: false,
+    active: true,
   },
   {
     slug: 'hugo',
@@ -129,6 +144,7 @@ export const brands: Brand[] = [
     ],
     tone: 5,
     featured: false,
+    active: true,
   },
   {
     slug: 'lacoste',
@@ -143,6 +159,7 @@ export const brands: Brand[] = [
     ],
     tone: 2,
     featured: false,
+    active: true,
   },
 ];
 
@@ -150,6 +167,18 @@ export function getBrandBySlug(slug: string): Brand | undefined {
   return brands.find((b) => b.slug === slug);
 }
 
+/**
+ * Brands ELVIC currently sells, for every "list all brands" surface
+ * (the /brands directory, the homepage brand sections, and the brand
+ * roster used to build the Shop brand filter). Deliberately excludes
+ * inactive brands while leaving `getBrandBySlug` unaffected by `active`,
+ * so a brand's own page and any product still referencing it don't 404
+ * just because it was deactivated.
+ */
+export function getActiveBrands(): Brand[] {
+  return brands.filter((b) => b.active);
+}
+
 export function getFeaturedBrands(): Brand[] {
-  return brands.filter((b) => b.featured);
+  return brands.filter((b) => b.featured && b.active);
 }

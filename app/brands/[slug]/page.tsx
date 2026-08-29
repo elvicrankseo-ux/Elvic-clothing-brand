@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
-import PlaceholderImage from '@/components/ui/PlaceholderImage';
+import ProductImage from '@/components/ui/ProductImage';
 import Button from '@/components/ui/Button';
 import ProductGrid from '@/components/product/ProductGrid';
 import ShopClient from '@/components/shop/ShopClient';
@@ -38,7 +38,12 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
   if (!brand) notFound();
 
   const brandProducts = getProductsByBrand(brand.slug);
-  const featuredProducts = brandProducts.slice(0, 4);
+  // Prefer manually curated picks; fall back to the first few so the
+  // section still has content for a brand with no `featured` products set.
+  const featuredProducts = (brandProducts.some((p) => p.featured)
+    ? brandProducts.filter((p) => p.featured)
+    : brandProducts
+  ).slice(0, 4);
 
   const brandJsonLd = {
     '@context': 'https://schema.org',
@@ -57,7 +62,14 @@ export default function BrandPage({ params }: { params: { slug: string } }) {
 
       <section className="relative flex h-[56vh] min-h-[420px] items-end overflow-hidden bg-ink text-ivory">
         <div className="absolute inset-0">
-          <PlaceholderImage tone={brand.tone} monogram={false} />
+          <ProductImage
+            src={brand.heroImage}
+            tone={brand.tone}
+            monogram={false}
+            alt={brand.name}
+            sizes="100vw"
+            priority
+          />
           <div className="absolute inset-0 bg-ink/40" />
         </div>
         <div className="container-elvic relative z-10 pb-14">

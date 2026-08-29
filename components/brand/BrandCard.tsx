@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Brand } from '@/lib/types';
-import PlaceholderImage from '@/components/ui/PlaceholderImage';
+import ProductImage from '@/components/ui/ProductImage';
 
 export default function BrandCard({
   brand,
@@ -19,8 +19,14 @@ export default function BrandCard({
           size === 'lg' ? 'aspect-[16/10]' : 'aspect-[4/5]'
         }`}
       >
-        <div className="h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.04]">
-          <PlaceholderImage tone={brand.tone} monogram={false} />
+        <div className="relative h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.04]">
+          <ProductImage
+            src={brand.cardImage}
+            tone={brand.tone}
+            monogram={false}
+            alt={brand.name}
+            sizes={size === 'lg' ? '50vw' : '(min-width: 640px) 50vw, 100vw'}
+          />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-6">

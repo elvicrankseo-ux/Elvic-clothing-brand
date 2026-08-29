@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Product } from '@/lib/types';
 import { categories } from '@/lib/data/categories';
 import ProductGrid from '@/components/product/ProductGrid';
-import { cn } from '@/lib/utils';
+import { cn, formatPrice } from '@/lib/utils';
 
 type SortKey = 'featured' | 'new' | 'price-asc' | 'price-desc' | 'best-selling';
 
@@ -242,7 +242,7 @@ export default function ShopClient({
 
           <fieldset>
             <legend className="text-eyebrow mb-3 text-xs font-medium text-stone">
-              Max Price: ${maxPrice}
+              Max Price: {formatPrice(maxPrice, products[0]?.currency)}
             </legend>
             <input
               type="range"

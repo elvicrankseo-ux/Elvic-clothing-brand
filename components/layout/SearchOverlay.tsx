@@ -6,9 +6,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { products } from '@/lib/data/products';
 import { collections } from '@/lib/data/collections';
 import { categories } from '@/lib/data/categories';
-import { brands } from '@/lib/data/brands';
+import { getActiveBrands } from '@/lib/data/brands';
 import { formatPrice } from '@/lib/utils';
-import PlaceholderImage from '@/components/ui/PlaceholderImage';
+import ProductImage from '@/components/ui/ProductImage';
+
+const brands = getActiveBrands();
 
 export default function SearchOverlay({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [query, setQuery] = useState('');
@@ -163,12 +165,18 @@ export default function SearchOverlay({ isOpen, onClose }: { isOpen: boolean; on
                   {results.products.map((p) => (
                     <li key={p.id}>
                       <Link href={`/product/${p.slug}`} onClick={onClose} className="group block">
-                        <div className="aspect-[3/4] overflow-hidden bg-bone">
-                          <PlaceholderImage tone={p.tone} label={`${p.brandName} ${p.name}`} />
+                        <div className="relative aspect-[3/4] overflow-hidden bg-bone">
+                          <ProductImage
+                            src={p.images?.primary}
+                            tone={p.tone}
+                            alt={`${p.brandName} ${p.name}`}
+                            label={`${p.brandName} ${p.name}`}
+                            sizes="150px"
+                          />
                         </div>
                         <p className="mt-2 text-xs text-stone">{p.brandName}</p>
                         <p className="text-sm text-ink">{p.name}</p>
-                        <p className="text-xs text-stone">{formatPrice(p.price)}</p>
+                        <p className="text-xs text-stone">{formatPrice(p.price, p.currency)}</p>
                       </Link>
                     </li>
                   ))}

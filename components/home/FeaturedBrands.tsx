@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import SectionHeading from '@/components/ui/SectionHeading';
-import PlaceholderImage from '@/components/ui/PlaceholderImage';
+import ProductImage from '@/components/ui/ProductImage';
 import { getFeaturedBrands } from '@/lib/data/brands';
 
 export default function FeaturedBrands() {
@@ -25,8 +25,14 @@ export default function FeaturedBrands() {
           {brands.map((brand) => (
             <Link key={brand.slug} href={`/brands/${brand.slug}`} className="group block">
               <div className="relative aspect-[3/4] overflow-hidden bg-bone">
-                <div className="h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.05]">
-                  <PlaceholderImage tone={brand.tone} monogram={false} />
+                <div className="relative h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.05]">
+                  <ProductImage
+                    src={brand.cardImage}
+                    tone={brand.tone}
+                    monogram={false}
+                    alt={brand.name}
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                  />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6">

@@ -6,14 +6,29 @@ import { Product } from '@/lib/types';
  * All prices, stock, ratings and reviews below are placeholder/demo
  * content for design and development purposes. Replace with real
  * catalog data (ideally sourced from a CMS or commerce platform)
- * before launch.
+ * before launch. Every entry below is `status: 'demo'` — see
+ * lib/types.ts for what that means.
+ *
+ * Adding a real product: copy the shape of an existing entry, fill in
+ * real values (leave `images` fields blank until you have real photo
+ * URLs — never duplicate one photo across slots to fill gaps), set
+ * `status: 'published'`, and add it to the array below. Nothing else
+ * needs to change: every listing (shop, category, brand, collection,
+ * sale, search, sitemap) reads from this one array.
  */
 
 const CORE_SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 const NUMERIC_SIZES = ['28', '30', '32', '34', '36'];
 const ONE_SIZE = ['One Size'];
 
-export const products: Product[] = [
+// The raw catalog, including any non-public entries (currently none — all
+// 14 demo products are visible). `products`, exported below, is this list
+// filtered down to what's actually safe to show publicly; every helper in
+// this file (and every page that imports `products` directly) reads from
+// that filtered export, so a `status: 'draft'` product is automatically
+// excluded from every listing, from generateStaticParams, and from
+// getProductBySlug — there is no separate "public" query to remember to use.
+const ALL_PRODUCTS: Product[] = [
   {
     id: 'p1',
     slug: 'calvin-klein-essential-tee',
@@ -21,10 +36,13 @@ export const products: Product[] = [
     brand: 'calvin-klein',
     brandName: 'Calvin Klein',
     category: 'unisex',
+    subcategory: 'T-Shirts',
     collection: 'the-essentials',
     price: 48,
+    currency: 'USD',
     isNew: true,
     isBestSeller: true,
+    featured: true,
     colors: [
       { name: 'Ivory', hex: '#f6f3ee' },
       { name: 'Black', hex: '#0a0a0a' },
@@ -40,7 +58,10 @@ export const products: Product[] = [
     ],
     materials: ['100% heavyweight combed cotton, 240gsm', 'Garment-dyed for tonal depth', 'Pre-shrunk construction'],
     care: ['Machine wash cold with like colors', 'Do not bleach', 'Tumble dry low', 'Warm iron if needed'],
+    tags: ['essentials', 'cotton', 'unisex'],
     tone: 1,
+    status: 'demo',
+    availability: 'demo',
     reviews: [
       {
         author: 'Demo Reviewer',
@@ -67,10 +88,13 @@ export const products: Product[] = [
     brand: 'ralph-lauren',
     brandName: 'Ralph Lauren',
     category: 'men',
+    subcategory: 'Shirts',
     collection: 'signature-tailoring',
     price: 128,
+    currency: 'USD',
     isNew: true,
     isBestSeller: false,
+    featured: true,
     colors: [
       { name: 'Ivory', hex: '#f6f3ee' },
       { name: 'Graphite', hex: '#3a3733' },
@@ -85,7 +109,10 @@ export const products: Product[] = [
     ],
     materials: ['100% cotton poplin', 'Mother-of-pearl buttons', 'Single-needle tailoring'],
     care: ['Machine wash cold', 'Hang dry recommended', 'Warm iron on reverse'],
+    tags: ['tailoring', 'shirting'],
     tone: 4,
+    status: 'demo',
+    availability: 'demo',
     reviews: [
       {
         author: 'Demo Reviewer',
@@ -104,11 +131,14 @@ export const products: Product[] = [
     brand: 'ashluxe',
     brandName: 'Ashluxe',
     category: 'unisex',
+    subcategory: 'Hoodies',
     collection: 'off-duty',
     price: 118,
     compareAtPrice: 145,
+    currency: 'USD',
     isNew: false,
     isBestSeller: true,
+    featured: true,
     colors: [
       { name: 'Black', hex: '#0a0a0a' },
       { name: 'Bone', hex: '#efeae2' },
@@ -123,7 +153,10 @@ export const products: Product[] = [
     ],
     materials: ['440gsm brushed-back cotton fleece', 'Ribbed raw-hem cuffs', 'Kangaroo pocket'],
     care: ['Machine wash cold, inside out', 'Do not bleach', 'Tumble dry low'],
+    tags: ['streetwear', 'fleece', 'sale'],
     tone: 7,
+    status: 'demo',
+    availability: 'demo',
     reviews: [
       {
         author: 'Demo Reviewer',
@@ -150,10 +183,13 @@ export const products: Product[] = [
     brand: 'hugo',
     brandName: 'Hugo',
     category: 'men',
+    subcategory: 'Trousers',
     collection: 'signature-tailoring',
     price: 148,
+    currency: 'USD',
     isNew: false,
     isBestSeller: true,
+    featured: true,
     colors: [
       { name: 'Black', hex: '#0a0a0a' },
       { name: 'Graphite', hex: '#3a3733' },
@@ -169,7 +205,10 @@ export const products: Product[] = [
     ],
     materials: ['70% wool, 28% polyester, 2% elastane', 'Half-lined through hip and thigh'],
     care: ['Dry clean only', 'Steam to refresh'],
+    tags: ['tailoring', 'wool'],
     tone: 5,
+    status: 'demo',
+    availability: 'demo',
     reviews: [
       {
         author: 'Demo Reviewer',
@@ -188,11 +227,14 @@ export const products: Product[] = [
     brand: 'versace',
     brandName: 'Versace',
     category: 'women',
+    subcategory: 'Blazers',
     collection: 'statement-pieces',
     price: 268,
     compareAtPrice: 320,
+    currency: 'USD',
     isNew: true,
     isBestSeller: false,
+    featured: true,
     colors: [
       { name: 'Black', hex: '#0a0a0a' },
     ],
@@ -206,7 +248,10 @@ export const products: Product[] = [
     ],
     materials: ['64% wool, 34% polyester, 2% elastane', 'Bemberg lining', 'Interior canvas construction'],
     care: ['Dry clean only', 'Store on a structured hanger'],
+    tags: ['statement', 'outerwear', 'sale'],
     tone: 7,
+    status: 'demo',
+    availability: 'demo',
     reviews: [
       {
         author: 'Demo Reviewer',
@@ -225,10 +270,13 @@ export const products: Product[] = [
     brand: 'lacoste',
     brandName: 'Lacoste',
     category: 'unisex',
+    subcategory: 'Sweatshirts',
     collection: 'the-essentials',
     price: 98,
+    currency: 'USD',
     isNew: false,
     isBestSeller: false,
+    featured: true,
     colors: [
       { name: 'Ivory', hex: '#f6f3ee' },
       { name: 'Black', hex: '#0a0a0a' },
@@ -244,7 +292,10 @@ export const products: Product[] = [
     ],
     materials: ['100% loopback cotton', 'Ribbed crew, cuff and hem'],
     care: ['Machine wash cold', 'Tumble dry low'],
+    tags: ['essentials', 'cotton'],
     tone: 2,
+    status: 'demo',
+    availability: 'demo',
     reviews: [],
   },
   {
@@ -254,10 +305,13 @@ export const products: Product[] = [
     brand: 'nike',
     brandName: 'Nike',
     category: 'men',
+    subcategory: 'Shorts',
     collection: 'off-duty',
     price: 68,
+    currency: 'USD',
     isNew: true,
     isBestSeller: false,
+    featured: true,
     colors: [
       { name: 'Sand', hex: '#ded5c6' },
       { name: 'Black', hex: '#0a0a0a' },
@@ -271,7 +325,10 @@ export const products: Product[] = [
     ],
     materials: ['98% cotton, 2% elastane twill', 'Garment-washed finish'],
     care: ['Machine wash cold', 'Tumble dry low'],
+    tags: ['off-duty', 'warm-weather'],
     tone: 3,
+    status: 'demo',
+    availability: 'demo',
     reviews: [],
   },
   {
@@ -281,10 +338,13 @@ export const products: Product[] = [
     brand: 'adidas',
     brandName: 'Adidas',
     category: 'accessories',
+    subcategory: 'Hats',
     collection: 'the-essentials',
     price: 42,
+    currency: 'USD',
     isNew: false,
     isBestSeller: true,
+    featured: true,
     colors: [
       { name: 'Black', hex: '#0a0a0a' },
       { name: 'Ivory', hex: '#f6f3ee' },
@@ -298,7 +358,10 @@ export const products: Product[] = [
     ],
     materials: ['100% cotton twill', 'Tonal embroidery', 'Adjustable brass buckle strap'],
     care: ['Spot clean only'],
+    tags: ['accessories', 'headwear'],
     tone: 8,
+    status: 'demo',
+    availability: 'demo',
     reviews: [
       {
         author: 'Demo Reviewer',
@@ -317,10 +380,13 @@ export const products: Product[] = [
     brand: 'tommy-hilfiger',
     brandName: 'Tommy Hilfiger',
     category: 'women',
+    subcategory: 'Trousers',
     collection: 'signature-tailoring',
     price: 158,
+    currency: 'USD',
     isNew: true,
     isBestSeller: false,
+    featured: true,
     colors: [
       { name: 'Black', hex: '#0a0a0a' },
       { name: 'Ivory', hex: '#f6f3ee' },
@@ -334,7 +400,10 @@ export const products: Product[] = [
     ],
     materials: ['76% viscose, 22% polyester, 2% elastane'],
     care: ['Dry clean recommended'],
+    tags: ['tailoring'],
     tone: 2,
+    status: 'demo',
+    availability: 'demo',
     reviews: [],
   },
   {
@@ -344,10 +413,13 @@ export const products: Product[] = [
     brand: 'lacoste',
     brandName: 'Lacoste',
     category: 'men',
+    subcategory: 'Polos',
     collection: 'the-essentials',
     price: 88,
+    currency: 'USD',
     isNew: false,
     isBestSeller: false,
+    featured: false,
     colors: [
       { name: 'Stone', hex: '#8c867c' },
       { name: 'Graphite', hex: '#3a3733' },
@@ -361,7 +433,10 @@ export const products: Product[] = [
     ],
     materials: ['100% mercerized cotton'],
     care: ['Hand wash cold', 'Dry flat'],
+    tags: ['essentials', 'knitwear'],
     tone: 6,
+    status: 'demo',
+    availability: 'demo',
     reviews: [],
   },
   {
@@ -371,10 +446,13 @@ export const products: Product[] = [
     brand: 'versace',
     brandName: 'Versace',
     category: 'women',
+    subcategory: 'Dresses',
     collection: 'statement-pieces',
     price: 178,
+    currency: 'USD',
     isNew: true,
     isBestSeller: true,
+    featured: false,
     colors: [
       { name: 'Black', hex: '#0a0a0a' },
     ],
@@ -387,7 +465,10 @@ export const products: Product[] = [
     ],
     materials: ['97% viscose, 3% elastane satin'],
     care: ['Dry clean only'],
+    tags: ['statement', 'eveningwear'],
     tone: 7,
+    status: 'demo',
+    availability: 'demo',
     reviews: [
       {
         author: 'Demo Reviewer',
@@ -406,10 +487,13 @@ export const products: Product[] = [
     brand: 'tommy-hilfiger',
     brandName: 'Tommy Hilfiger',
     category: 'accessories',
+    subcategory: 'Bags',
     collection: 'the-essentials',
     price: 58,
+    currency: 'USD',
     isNew: false,
     isBestSeller: false,
+    featured: false,
     colors: [
       { name: 'Ivory', hex: '#f6f3ee' },
       { name: 'Black', hex: '#0a0a0a' },
@@ -423,7 +507,10 @@ export const products: Product[] = [
     ],
     materials: ['16oz cotton canvas', 'Vegetable-tanned leather handles'],
     care: ['Spot clean only'],
+    tags: ['accessories', 'canvas'],
     tone: 1,
+    status: 'demo',
+    availability: 'demo',
     reviews: [],
   },
   {
@@ -433,10 +520,13 @@ export const products: Product[] = [
     brand: 'adidas',
     brandName: 'Adidas',
     category: 'accessories',
+    subcategory: 'Hats',
     collection: 'off-duty',
     price: 38,
+    currency: 'USD',
     isNew: true,
     isBestSeller: false,
+    featured: false,
     colors: [
       { name: 'Black', hex: '#0a0a0a' },
       { name: 'Stone', hex: '#8c867c' },
@@ -450,7 +540,10 @@ export const products: Product[] = [
     ],
     materials: ['100% merino wool'],
     care: ['Hand wash cold', 'Dry flat'],
+    tags: ['accessories', 'headwear', 'winter'],
     tone: 3,
+    status: 'demo',
+    availability: 'demo',
     reviews: [],
   },
   {
@@ -460,11 +553,14 @@ export const products: Product[] = [
     brand: 'calvin-klein',
     brandName: 'Calvin Klein',
     category: 'unisex',
+    subcategory: 'Jeans',
     collection: 'off-duty',
     price: 138,
     compareAtPrice: 165,
+    currency: 'USD',
     isNew: false,
     isBestSeller: true,
+    featured: false,
     colors: [
       { name: 'Black', hex: '#0a0a0a' },
       { name: 'Stone', hex: '#8c867c' },
@@ -478,7 +574,10 @@ export const products: Product[] = [
     ],
     materials: ['100% cotton selvedge denim, 14.5oz'],
     care: ['Wash cold, inside out, sparingly', 'Hang dry'],
+    tags: ['denim', 'sale'],
     tone: 6,
+    status: 'demo',
+    availability: 'demo',
     reviews: [
       {
         author: 'Demo Reviewer',
@@ -491,6 +590,15 @@ export const products: Product[] = [
     ],
   },
 ];
+
+/**
+ * The public catalog. Every page and helper in this file reads from this,
+ * never from ALL_PRODUCTS directly — a `status: 'draft'` product added
+ * later is automatically excluded from every listing, from
+ * generateStaticParams, and from getProductBySlug (so it 404s if someone
+ * guesses its URL) without needing to remember to filter it out anywhere.
+ */
+export const products: Product[] = ALL_PRODUCTS.filter((p) => p.status !== 'draft');
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);

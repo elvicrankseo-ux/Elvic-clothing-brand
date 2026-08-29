@@ -17,6 +17,7 @@ export default function CheckoutPage() {
   const [submitted, setSubmitted] = useState(false);
   const shipping = lines.length === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_SHIPPING;
   const total = subtotal + shipping;
+  const currency = lines[0]?.currency;
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -113,22 +114,22 @@ export default function CheckoutPage() {
                 <span>
                   {line.brandName} {line.name} ({line.color}/{line.size}) &times; {line.quantity}
                 </span>
-                <span className="text-ink">{formatPrice(line.price * line.quantity)}</span>
+                <span className="text-ink">{formatPrice(line.price * line.quantity, line.currency)}</span>
               </li>
             ))}
           </ul>
           <dl className="mt-6 space-y-3 border-t border-line pt-4 text-sm">
             <div className="flex justify-between">
               <dt className="text-graphite">Subtotal</dt>
-              <dd className="text-ink">{formatPrice(subtotal)}</dd>
+              <dd className="text-ink">{formatPrice(subtotal, currency)}</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-graphite">Shipping</dt>
-              <dd className="text-ink">{shipping === 0 ? 'Free' : formatPrice(shipping)}</dd>
+              <dd className="text-ink">{shipping === 0 ? 'Free' : formatPrice(shipping, currency)}</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-3 text-base">
               <dt className="text-ink">Total</dt>
-              <dd className="text-ink">{formatPrice(total)}</dd>
+              <dd className="text-ink">{formatPrice(total, currency)}</dd>
             </div>
           </dl>
           <p className="mt-4 text-xs text-stone">

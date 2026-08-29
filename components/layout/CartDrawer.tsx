@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useCart } from '@/lib/context/CartContext';
 import { formatPrice } from '@/lib/utils';
-import PlaceholderImage from '@/components/ui/PlaceholderImage';
+import ProductImage from '@/components/ui/ProductImage';
 import Button from '@/components/ui/Button';
 
 export default function CartDrawer() {
@@ -81,9 +81,15 @@ export default function CartDrawer() {
                         <Link
                           href={`/product/${line.slug}`}
                           onClick={closeCart}
-                          className="h-24 w-20 shrink-0 overflow-hidden bg-bone"
+                          className="relative h-24 w-20 shrink-0 overflow-hidden bg-bone"
                         >
-                          <PlaceholderImage tone={line.tone} label={`${line.brandName} ${line.name}`} />
+                          <ProductImage
+                            src={line.image}
+                            tone={line.tone}
+                            alt={`${line.brandName} ${line.name}`}
+                            label={`${line.brandName} ${line.name}`}
+                            sizes="80px"
+                          />
                         </Link>
                         <div className="flex flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">
@@ -127,7 +133,9 @@ export default function CartDrawer() {
                                 +
                               </button>
                             </div>
-                            <span className="text-sm text-ink">{formatPrice(line.price * line.quantity)}</span>
+                            <span className="text-sm text-ink">
+                              {formatPrice(line.price * line.quantity, line.currency)}
+                            </span>
                           </div>
                         </div>
                       </li>
@@ -138,7 +146,7 @@ export default function CartDrawer() {
                 <div className="border-t border-line px-5 py-6">
                   <div className="mb-4 flex items-center justify-between text-sm">
                     <span className="text-graphite">Subtotal</span>
-                    <span className="text-ink">{formatPrice(subtotal)}</span>
+                    <span className="text-ink">{formatPrice(subtotal, lines[0]?.currency)}</span>
                   </div>
                   <p className="mb-4 text-xs text-stone">Shipping and taxes calculated at checkout.</p>
                   <Button href="/cart" onClick={closeCart} className="w-full">

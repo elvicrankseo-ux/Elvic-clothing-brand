@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import SectionHeading from '@/components/ui/SectionHeading';
-import PlaceholderImage from '@/components/ui/PlaceholderImage';
-import { brands } from '@/lib/data/brands';
+import ProductImage from '@/components/ui/ProductImage';
+import { getActiveBrands } from '@/lib/data/brands';
 
 export default function DiscoverBrands() {
-  const rest = brands.filter((b) => !b.featured);
+  const rest = getActiveBrands().filter((b) => !b.featured);
   const [lead, ...supporting] = rest;
   if (!lead) return null;
 
@@ -23,7 +23,13 @@ export default function DiscoverBrands() {
             className="group relative col-span-1 block aspect-[4/5] overflow-hidden bg-ink lg:col-span-7 lg:aspect-auto"
           >
             <div className="absolute inset-0 h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.04]">
-              <PlaceholderImage tone={lead.tone} monogram={false} />
+              <ProductImage
+                src={lead.heroImage}
+                tone={lead.tone}
+                monogram={false}
+                alt={lead.name}
+                sizes="(min-width: 1024px) 58vw, 100vw"
+              />
             </div>
             <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-8">
@@ -39,8 +45,8 @@ export default function DiscoverBrands() {
           <div className="grid grid-cols-2 gap-4 lg:col-span-5 lg:grid-cols-2">
             {supporting.slice(0, 4).map((brand) => (
               <Link key={brand.slug} href={`/brands/${brand.slug}`} className="group relative block aspect-square overflow-hidden bg-bone">
-                <div className="h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.05]">
-                  <PlaceholderImage tone={brand.tone} monogram={false} />
+                <div className="relative h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.05]">
+                  <ProductImage src={brand.cardImage} tone={brand.tone} monogram={false} alt={brand.name} sizes="25vw" />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/5 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4">

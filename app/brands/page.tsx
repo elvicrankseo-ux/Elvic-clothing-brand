@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import BrandCard from '@/components/brand/BrandCard';
 import JsonLd from '@/components/JsonLd';
-import { brands, getFeaturedBrands } from '@/lib/data/brands';
+import { getActiveBrands, getFeaturedBrands } from '@/lib/data/brands';
 import { getProductsByBrand } from '@/lib/data/products';
 import { buildMetadata, siteConfig } from '@/lib/seo';
 
@@ -14,13 +14,14 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function BrandsPage() {
+  const activeBrands = getActiveBrands();
   const featured = getFeaturedBrands();
-  const rest = brands.filter((b) => !b.featured);
+  const rest = activeBrands.filter((b) => !b.featured);
 
   const brandsJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: brands.map((b, i) => ({
+    itemListElement: activeBrands.map((b, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       url: `${siteConfig.url}/brands/${b.slug}`,
